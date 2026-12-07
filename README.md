@@ -27,3 +27,5 @@ Run each program separately in OnlineGDB:
 | Prog 2 (Custom): Same array, Target 5 | Count: 0 (checks boundary when target equals minimum element) | Count of values strictly below target: 0 | Yes |
 | Prog 1 (Final Random Run): 84 87 78 16 94 | Smallest: 16, Largest: 94 (checked manually from printed array) | Smallest value: 16, Largest value: 94 | Yes |
 | Prog 2 (Final Random Run): 34 137 128 116 144 36 87 93 50 22, Target 50 | Count: 3 (34, 36, and 22 are below 50; 50 is excluded) | Count of values strictly below target: 3 | Yes |
+
+Restoration Note: After running the fixed-array tests, I deleted the hardcoded test arrays, put the rand() loops back into both array_min_max.cpp and count_less.cpp, and ran both programs again in C++17 to make sure they work before uploading.
