@@ -29,3 +29,18 @@ Run each program separately in OnlineGDB:
 | Prog 2 (Final Random Run): 34 137 128 116 144 36 87 93 50 22, Target 50 | Count: 3 (34, 36, and 22 are below 50; 50 is excluded) | Count of values strictly below target: 3 | Yes |
 
 Restoration Note: After running the fixed-array tests, I deleted the hardcoded test arrays, put the rand() loops back into both array_min_max.cpp and count_less.cpp, and ran both programs again in C++17 to make sure they work before uploading.
+
+4. Code Explanations
+1. Why should minimum and maximum start with an actual array element?
+If we start smallest and largest at 0, it will break when all numbers in the array are negative (0 would falsely look like the largest) or when all numbers are above 0 (0 would falsely look like the smallest). Starting with values[0] ensures we compare against a real number from the array.
+
+2. How do your for-loop bounds match the array sizes?
+Arrays start at index 0 and end at SIZE - 1. Using i < SIZE checks index 0 through 4 for size 5, and index 0 through 9 for size 10, so every slot is checked without going out of bounds. In array_min_max.cpp, the comparison loop starts at i = 1 because values[0] is already saved as the starting smallest and largest value.
+
+3. Why does the count use < rather than <=, and when is the counter initialized?
+We only want numbers strictly smaller than the target, so a number equal to the target should not be counted (< excludes equal numbers, while <= would count them). The counter is set to 0 before the loop starts so it begins at a clean count.
+
+4. What do your zero-match, all-match, and repeated-value tests check?
+- Zero-match (target 0): Checks that the counter stays at 0 when no numbers are smaller than the target.
+- All-match (target 200): Checks that the loop visits every single item in the array from start to finish.
+- Repeated-value ([5, 5, 5, 5, 5]): Checks that having all identical numbers does not break the smallest or largest checks.
